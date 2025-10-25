@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Informasi SDM - Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1e40af',
+            secondary: '#3b82f6',
+            accent: '#f59e0b',
+            success: '#10b981',
+            danger: '#ef4444'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <!-- Navbar -->
+  <nav class="bg-primary text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
+      <div class="flex items-center space-x-2">
+        <i class="fas fa-users text-xl"></i>
+        <h1 class="text-xl font-bold">SIMSDM</h1>
+      </div>
+      <ul class="hidden md:flex space-x-8">
+        <li><a href="#" class="nav-link active" data-section="dashboard">Dashboard</a></li>
+        <li><a href="#" class="nav-link" data-section="employees">Karyawan</a></li>
+        <li><a href="#" class="nav-link" data-section="departments">Departemen</a></li>
+        <li><a href="#" class="nav-link" data-section="attendance">Absensi</a></li>
+        <li><a href="#" class="nav-link" data-section="reports">Laporan</a></li>
+      </ul>
+      <div class="flex items-center space-x-4">
+        <div class="relative group">
+          <button class="flex items-center space-x-2 bg-secondary hover:bg-blue-600 px-4 py-2 rounded-lg transition duration-200">
+            <i class="fas fa-user-circle"></i>
+            <span>Admin</span>
+            <i class="fas fa-chevron-down text-xs"></i>
+          </button>
+          <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 hidden group-hover:block">
+            <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100"><i class="fas fa-user mr-2"></i>Profil</a>
+            <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100"><i class="fas fa-cog mr-2"></i>Pengaturan</a>
+            <div class="border-t my-1"></div>
+            <a href="#" class="block px-4 py-2 text-gray-800 hover:bg-gray-100"><i class="fas fa-sign-out-alt mr-2"></i>Logout</a>
+          </div>
+        </div>
+        <button class="md:hidden text-xl" id="mobileMenuBtn">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="md:hidden hidden px-4 pb-4 bg-primary">
+      <ul class="space-y-3">
+        <li><a href="#" class="block hover:text-blue-200 nav-link active" data-section="dashboard">Dashboard</a></li>
+        <li><a href="#" class="block hover:text-blue-200 nav-link" data-section="employees">Karyawan</a></li>
+        <li><a href="#" class="block hover:text-blue-200 nav-link" data-section="departments">Departemen</a></li>
+        <li><a href="#" class="block hover:text-blue-200 nav-link" data-section="attendance">Absensi</a></li>
+        <li><a href="#" class="block hover:text-blue-200 nav-link" data-section="reports">Laporan</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="section active">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+        <div>
+          <h2 class="text-3xl font-bold text-gray-800">Dashboard SDM</h2>
+          <p class="text-gray-600 mt-2">Ringkasan data sumber daya manusia perusahaan</p>
+        </div>
+        <div class="flex space-x-4 mt-4 md:mt-0">
+          <button class="bg-primary hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition duration-200 flex items-center">
+            <i class="fas fa-download mr-2"></i>Ekspor Laporan
+          </button>
+          <button class="bg-success hover:bg-green-600 text-white px-4 py-2 rounded-lg transition duration-200 flex items-center">
+            <i class="fas fa-plus mr-2"></i>Tambah Karyawan
+          </button>
+        </div>
+      </div>
+
+      <!-- Statistik -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="bg-white rounded-xl shadow p-6">
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="text-gray-500 text-sm">Total Karyawan</p>
+              <h3 class="text-3xl font-bold text-primary mt-2">142</h3>
+              <p class="text-green-500 text-sm mt-1"><i class="fas fa-arrow-up mr-1"></i>12% dari bulan lalu</p>
+            </div>
+            <div class="bg-blue-100 p-3 rounded-full">
+              <i class="fas fa-users text-primary text-xl"></i>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow p-6">
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="text-gray-500 text-sm">Karyawan Aktif</p>
+              <h3 class="text-3xl font-bold text-success mt-2">135</h3>
+              <p class="text-gray-500 text-sm mt-1">95% dari total</p>
+            </div>
+            <div class="bg-green-100 p-3 rounded-full">
+              <i class="fas fa-user-check text-success text-xl"></i>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow p-6">
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="text-gray-500 text-sm">Rata-rata Kehadiran</p>
+              <h3 class="text-3xl font-bold text-accent mt-2">94%</h3>
+              <p class="text-green-500 text-sm mt-1"><i class="fas fa-arrow-up mr-1"></i>2% dari bulan lalu</p>
+            </div>
+            <div class="bg-yellow-100 p-3 rounded-full">
+              <i class="fas fa-calendar-check text-accent text-xl"></i>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow p-6">
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="text-gray-500 text-sm">Departemen</p>
+              <h3 class="text-3xl font-bold text-secondary mt-2">8</h3>
+              <p class="text-gray-500 text-sm mt-1">Semua beroperasi</p>
+            </div>
+            <div class="bg-indigo-100 p-3 rounded-full">
+              <i class="fas fa-building text-secondary text-xl"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts and Tables -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+        <!-- Chart Distribusi Karyawan -->
+        <div class="bg-white rounded-xl shadow p-6">
+          <h3 class="text-xl font-semibold mb-4">Distribusi Karyawan per Departemen</h3>
+          <div class="h-64">
+            <canvas id="departmentChart"></canvas>
+          </div>
+        </div>
+        
+        <!-- Chart Status Karyawan -->
+        <div class="bg-white rounded-xl shadow p-6">
+          <h3 class="text-xl font-semibold mb-4">Status Karyawan</h3>
+          <div class="h-64">
+            <canvas id="statusChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="bg-white rounded-xl shadow p-6">
+        <h3 class="text-xl font-semibold mb-4">Aktivitas Terbaru</h3>
+        <div class="overflow-x-auto">
+          <table class="min-w-full">
+            <thead>
+              <tr class="border-b">
+                <th class="text-left py-3">Karyawan</th>
+                <th class="text-left py-3">Aktivitas</th>
+                <th class="text-left py-3">Waktu</th>
+                <th class="text-left py-3">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b hover:bg-gray-50">
+                <td class="py-3">
+                  <div class="flex items-center">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Foto" class="w-8 h-8 rounded-full mr-3">
+                    <span>Budi Santoso</span>
+                  </div>
+                </td>
+                <td class="py-3">Pengajuan cuti</td>
+                <td class="py-3">10:30 AM</td>
+                <td class="py-3"><span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs">Menunggu</span></td>
+              </tr>
+              <tr class="border-b hover:bg-gray-50">
+                <td class="py-3">
+                  <div class="flex items-center">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Foto" class="w-8 h-8 rounded-full mr-3">
+                    <span>Diana Sari</span>
+                  </div>
+                </td>
+                <td class="py-3">Perubahan data pribadi</td>
+                <td class="py-3">09:15 AM</td>
+                <td class="py-3"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Selesai</span></td>
+              </tr>
+              <tr class="border-b hover:bg-gray-50">
+                <td class="py-3">
+                  <div class="flex items-center">
+                    <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="Foto" class="w-8 h-8 rounded-full mr-3">
+                    <span>Ahmad Fauzi</span>
+                  </div>
+                </td>
+                <td class="py-3">Pengajuan training</td>
+                <td class="py-3">Yesterday</td>
+                <td class="py-3"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Disetujui</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Employees Section -->
+    <section id="employees" class="section hidden">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+        <div>
+          <h2 class="text-3xl font-bold text-gray-800">Manajemen Karyawan</h2>
+          <p class="text-gray-600 mt-2">Kelola data karyawan perusahaan</p>
+        </div>
+        <div class="flex space-x-4 mt-4 md:mt-0">
+          <button id="addEmployeeBtn" class="bg-success hover:bg-green-600 text-white px-4 py-2 rounded-lg transition duration-200 flex items-center">
+            <i class="fas fa-plus mr-2"></i>Tambah Karyawan
+          </button>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="bg-white rounded-xl shadow p-6 mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div class="relative">
+            <input type="text" id="searchInput" placeholder="Cari karyawan..." class="pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary w-full">
+            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+          </div>
+          <select id="departmentFilter" class="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+            <option value="all">Semua Departemen</option>
+            <option value="Keuangan">Keuangan</option>
+            <option value="SDM">Sumber Daya Manusia</option>
+            <option value="IT">Teknologi Informasi</option>
+            <option value="Administrasi">Administrasi</option>
+            <option value="Pemasaran">Pemasaran</option>
+            <option value="Produksi">Produksi</option>
+          </select>
+          <select id="statusFilter" class="border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+            <option value="all">Semua Status</option>
+            <option value="Aktif">Aktif</option>
+            <option value="Cuti">Cuti</option>
+            <option value="Resign">Resign</option>
+          </select>
+          <button id="resetFilters" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-4 py-2 rounded-lg transition duration-200">
+            <i class="fas fa-redo-alt mr-2"></i>Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Employee List -->
+      <div class="bg-white rounded-xl shadow overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="min-w-full">
+            <thead class="bg-gray-50">
+              <tr>
+                <th class="text-left py-4 px-6">Karyawan</th>
+                <th class="text-left py-4 px-6">Jabatan</th>
+                <th class="text-left py-4 px-6">Departemen</th>
+                <th class="text-left py-4 px-6">Tanggal Bergabung</th>
+                <th class="text-left py-4 px-6">Status</th>
+                <th class="text-left py-4 px-6">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="employeeTableBody">
+              <!-- Data akan diisi oleh JavaScript -->
+            </tbody>
+          </table>
+        </div>
+        
+        <!-- Pagination -->
+        <div class="flex justify-between items-center p-4 border-t">
+          <div class="text-sm text-gray-600">
+            Menampilkan <span id="showingStart">1</span> - <span id="showingEnd">8</span> dari <span id="totalEmployees">142</span> karyawan
+          </div>
+          <div id="pagination" class="flex space-x-2">
+            <!-- Pagination akan dihasilkan oleh JavaScript -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Departments Section -->
+    <section id="departments" class="section hidden">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+        <div>
+          <h2 class="text-3xl font-bold text-gray-800">Manajemen Departemen</h2>
+          <p class="text-gray-600 mt-2">Kelola struktur departemen perusahaan</p>
+        </div>
+        <button class="bg-success hover:bg-green-600 text-white px-4 py-2 rounded-lg transition duration-200 flex items-center mt-4 md:mt-0">
+          <i class="fas fa-plus mr-2"></i>Tambah Departemen
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Department Cards -->
+        <div class="bg-white rounded-xl shadow p-6">
+          <div class="flex justify-between items-start mb-4">
+            <h3 class="text-xl font-semibold">Keuangan</h3>
+            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-sm">18 Karyawan</span>
+          </div>
+          <p class="text-gray-600 mb-4">Mengelola keuangan dan akuntansi perusahaan</p>
+          <div class="flex justify-between items-center">
+            <div class="flex -space-x-2">
+              <img src="https://randomuser.me/api/portraits/men/12.jpg" alt="Karyawan" class="w-8 h-8 rounded-full border-2 border-white">
+              <img src="https://randomuser.me/api/portraits/women/55.jpg" alt="Karyawan" class="w-8 h-8 rounded-full border-2 border-white">
+              <div class="w-8 h-8 rounded-full border-2 border-white bg-gray-200 flex items-center justify-center text-xs">+16</div>
+            </div>
+            <button class="text-primary hover:text-secondary">
+              <i class="fas fa-ellipsis-v"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow p-6">
+          <div class="flex justify-between items-start mb-4">
+            <h3 class="text-xl font-semibold">Sumber Daya Manusia</h3>
+            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-sm">12 Karyawan</span>
+          </div>
+          <p class="text-gray-600 mb-4">Mengelola rekrutmen dan pengembangan karyawan</p>
+          <div class="flex justify-between items-center">
+            <div class="flex -space-x-2">
+              <img src="https://randomuser.me/api/portraits/women/23.jpg" alt="Karyawan" class="w-8 h-8 rounded-full border-2 border-white">
+              <img src="https://randomuser.me/api/portraits/men/41.jpg" alt="Karyawan" class="w-8 h-8 rounded-full border-2 border-white">
+              <div class="w-8 h-8 rounded-full border-2 border-white bg-gray-200 flex items-center justify-center text-xs">+10</div>
+            </div>
+            <button class="text-primary hover:text-secondary">
+              <i class="fas fa-ellipsis-v"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow p-6">
+          <div class="flex justify-between items-start mb-4">
+            <h3 class="text-xl font-semibold">Teknologi Informasi</h3>
+            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-sm">24 Karyawan</span>
+          </div>
+          <p class="text-gray-600 mb-4">Mengelola infrastruktur dan sistem teknologi</p>
+          <div class="flex justify-between items-center">
+            <div class="flex -space-x-2">
+              <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Karyawan" class="w-8 h-8 rounded-full border-2 border-white">
+              <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="Karyawan" class="w-8 h-8 rounded-full border-2 border-white">
+              <div class="w-8 h-8 rounded-full border-2 border-white bg-gray-200 flex items-center justify-center text-xs">+22</div>
+            </div>
+            <button class="text-primary hover:text-secondary">
+              <i class="fas fa-ellipsis-v"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Attendance Section -->
+    <section id="attendance" class="section hidden">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+        <div>
+          <h2 class="text-3xl font-bold text-gray-800">Manajemen Absensi</h2>
+          <p class="text-gray-600 mt-2">Pantau kehadiran dan ketidakhadiran karyawan</p>
+        </div>
+        <div class="flex space-x-4 mt-4 md:mt-0">
+          <button class="bg-primary hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition duration-200 flex items-center">
+            <i class="fas fa-download mr-2"></i>Ekspor Data
+          </button>
+          <button class="bg-success hover:bg-green-600 text-white px-4 py-2 rounded-lg transition duration-200 flex items-center">
+            <i class="fas fa-plus mr-2"></i>Tambah Absensi
+          </button>
+        </div>
+      </div>
+
+      <!-- Calendar and Summary -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+        <div class="bg-white rounded-xl shadow p-6 lg:col-span-2">
+          <h3 class="text-xl font-semibold mb-4">Kalender Absensi - November 2023</h3>
+          <div class="grid grid-cols-7 gap-2 text-center">
+            <div class="font-semibold py-2">Min</div>
+            <div class="font-semibold py-2">Sen</div>
+            <div class="font-semibold py-2">Sel</div>
+            <div class="font-semibold py-2">Rab</div>
+            <div class="font-semibold py-2">Kam</div>
+            <div class="font-semibold py-2">Jum</div>
+            <div class="font-semibold py-2">Sab</div>
+            
+            <!-- Calendar days will be populated by JavaScript -->
+            <div id="calendarDays" class="col-span-7 grid grid-cols-7 gap-2">
+              <!-- Calendar will be generated by JavaScript -->
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow p-6">
+          <h3 class="text-xl font-semibold mb-4">Ringkasan Absensi</h3>
+          <div class="space-y-4">
+            <div class="flex justify-between items-center">
+              <span>Hadir</span>
+              <span class="font-semibold">128</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span>Izin</span>
+              <span class="font-semibold">8</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span>Sakit</span>
+              <span class="font-semibold">4</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span>Alpha</span>
+              <span class="font-semibold">2</span>
+            </div>
+            <div class="pt-4 border-t">
+              <div class="flex justify-between items-center font-semibold">
+                <span>Total</span>
+                <span>142</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Attendance Table -->
+      <div class="bg-white rounded-xl shadow overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="min-w-full">
+            <thead class="bg-gray-50">
+              <tr>
+                <th class="text-left py-4 px-6">Karyawan</th>
+                <th class="text-left py-4 px-6">Senin</th>
+                <th class="text-left py-4 px-6">Selasa</th>
+                <th class="text-left py-4 px-6">Rabu</th>
+                <th class="text-left py-4 px-6">Kamis</th>
+                <th class="text-left py-4 px-6">Jumat</th>
+                <th class="text-left py-4 px-6">Status Mingguan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b hover:bg-gray-50">
+                <td class="py-4 px-6">
+                  <div class="flex items-center">
+                    <img src="https://randomuser.me/api/portraits/men/12.jpg" alt="Foto" class="w-8 h-8 rounded-full mr-3">
+                    <span>Rizky Maulana</span>
+                  </div>
+                </td>
+                <td class="py-4 px-6"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Hadir</span></td>
+                <td class="py-4 px-6"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Hadir</span></td>
+                <td class="py-4 px-6"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Hadir</span></td>
+                <td class="py-4 px-6"><span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs">Izin</span></td>
+                <td class="py-4 px-6"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Hadir</span></td>
+                <td class="py-4 px-6"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">80% Hadir</span></td>
+              </tr>
+              <tr class="border-b hover:bg-gray-50">
+                <td class="py-4 px-6">
+                  <div class="flex items-center">
+                    <img src="https://randomuser.me/api/portraits/women/23.jpg" alt="Foto" class="w-8 h-8 rounded-full mr-3">
+                    <span>Aulia Rahma</span>
+                  </div>
+                </td>
+                <td class="py-4 px-6"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Hadir</span></td>
+                <td class="py-4 px-6"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Hadir</span></td>
+                <td class="py-4 px-6"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Hadir</span></td>
+                <td class="py-4 px-6"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Hadir</span></td>
+                <td class="py-4 px-6"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">Hadir</span></td>
+                <td class="py-4 px-6"><span class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs">100% Hadir</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reports Section -->
+    <section id="reports" class="section hidden">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+        <div>
+          <h2 class="text-3xl font-bold text-gray-800">Laporan SDM</h2>
+          <p class="text-gray-600 mt-2">Analisis dan laporan data sumber daya manusia</p>
+        </div>
+        <div class="flex space-x-4 mt-4 md:mt-0">
+          <button class="bg-primary hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition duration-200 flex items-center">
+            <i class="fas fa-download mr-2"></i>Ekspor Laporan
+          </button>
+          <button class="bg-success hover:bg-green-600 text-white px-4 py-2 rounded-lg transition duration-200 flex items-center">
+            <i class="fas fa-print mr-2"></i>Cetak Laporan
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="bg-white rounded-xl shadow p-6">
+          <h3 class="text-xl font-semibold mb-4">Laporan Demografi</h3>
+          <div class="h-64">
+            <canvas id="demographicChart"></canvas>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow p-6">
+          <h3 class="text-xl font-semibold mb-4">Laporan Perputaran Karyawan</h3>
+          <div class="h-64">
+            <canvas id="turnoverChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow p-6 mt-8">
+        <h3 class="text-xl font-semibold mb-4">Ringkasan Laporan</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="border rounded-lg p-4">
+            <h4 class="font-semibold text-lg mb-2">Rekrutmen</h4>
+            <p class="text-3xl font-bold text-primary mb-2">24</p>
+            <p class="text-gray-600">Karyawan baru tahun ini</p>
+          </div>
+          <div class="border rounded-lg p-4">
+            <h4 class="font-semibold text-lg mb-2">Pengembangan</h4>
+            <p class="text-3xl font-bold text-success mb-2">18</p>
+            <p class="text-gray-600">Program training diselenggarakan</p>
+          </div>
+          <div class="border rounded-lg p-4">
+            <h4 class="font-semibold text-lg mb-2">Kinerja</h4>
+            <p class="text-3xl font-bold text-accent mb-2">87%</p>
+            <p class="text-gray-600">Karyawan mencapai target</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-primary text-white mt-16">
+    <div class="max-w-7xl mx-auto px-4 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center space-x-2 mb-4">
+            <i class="fas fa-users text-xl"></i>
+            <h3 class="text-xl font-bold">SIMSDM</h3>
+          </div>
+          <p class="text-blue-100">Sistem Informasi Manajemen Sumber Daya Manusia yang transparan dan terintegrasi.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-lg mb-4">Tautan Cepat</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-blue-100 hover:text-white transition duration-200">Beranda</a></li>
+            <li><a href="#" class="text-blue-100 hover:text-white transition duration-200">Tentang</a></li>
+            <li><a href="#" class="text-blue-100 hover:text-white transition duration-200">Departemen</a></li>
+            <li><a href="#" class="text-blue-100 hover:text-white transition duration-200">Kontak</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-lg mb-4">Kontak</h4>
+          <ul class="space-y-2 text-blue-100">
+            <li class="flex items-center">
+              <i class="fas fa-map-marker-alt mr-2"></i>
+              <span>Jl. Contoh No. 123, Jakarta</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-phone mr-2"></i>
+              <span>(021) 1234-5678</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fas fa-envelope mr-2"></i>
+              <span>info@simsdm.com</span>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold text-lg mb-4">Berlangganan</h4>
+          <p class="text-blue-100 mb-2">Dapatkan update terbaru dari kami</p>
+          <div class="flex">
+            <input type="email" placeholder="Email Anda" class="px-4 py-2 rounded-l-lg w-full text-gray-800 focus:outline-none">
+            <button class="bg-accent hover:bg-yellow-500 text-white px-4 py-2 rounded-r-lg transition duration-200">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-blue-600 mt-8 pt-8 text-center text-blue-100">
+        <p>© 2025 SIMSDM | Sistem Informasi Manajemen Sumber Daya Manusia</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Detail Karyawan -->
+  <div id="employeeModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+    <div class="bg-white rounded-xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+      <div class="p-6">
+        <div class="flex justify-between items-start mb-6">
+          <h3 id="modalName" class="text-2xl font-bold"></h3>
+          <button id="closeModal" class="text-gray-500 hover:text-gray-700">
+            <i class="fas fa-times text-xl"></i>
+          </button>
+        </div>
+        <div class="flex flex-col md:flex-row gap-6">
+          <div class="flex flex-col items-center">
+            <img id="modalPhoto" src="" alt="Foto Karyawan" class="w-32 h-32 rounded-full object-cover mb-4">
+            <span id="modalStatus" class="px-3 py-1 rounded-full text-sm font-semibold"></span>
+          </div>
+          <div class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <p class="text-gray-600">Jabatan:</p>
+              <p id="modalPosition" class="font-semibold"></p>
+            </div>
+            <div>
+              <p class="text-gray-600">Departemen:</p>
+              <p id="modalDepartment" class="font-semibold"></p>
+            </div>
+            <div>
+              <p class="text-gray-600">Email:</p>
+              <p id="modalEmail" class="font-semibold"></p>
+            </div>
+            <div>
+              <p class="text-gray-600">Telepon:</p>
+              <p id="modalPhone" class="font-semibold"></p>
+            </div>
+            <div>
+              <p class="text-gray-600">Tanggal Bergabung:</p>
+              <p id="modalJoinDate" class="font-semibold"></p>
+            </div>
+            <div>
+              <p class="text-gray-600">Lokasi Kerja:</p>
+              <p id="modalLocation" class="font-semibold">Jakarta</p>
+            </div>
+          </div>
+        </div>
+        <div class="mt-6 flex justify-end space-x-3">
+          <button class="bg-primary hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition duration-200">
+            <i class="fas fa-edit mr-2"></i>Edit
+          </button>
+          <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-4 py-2 rounded-lg transition duration-200 close-modal-btn">
+            <i class="fas fa-times mr-2"></i>Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Data karyawan
+    const employees = [
+      {
+        id: 1,
+        name: "Rizky Maulana",
+        position: "Staff Keuangan",
+        department: "Keuangan",
+        photo: "https://randomuser.me/api/portraits/men/12.jpg",
+        email: "rizky.maulana@company.com",
+        phone: "+62 812-3456-7890",
+        joinDate: "15 Maret 2020",
+        status: "Aktif"
+      },
+      {
+        id: 2,
+        name: "Aulia Rahma",
+        position: "HRD",
+        department: "SDM",
+        photo: "https://randomuser.me/api/portraits/women/23.jpg",
+        email: "aulia.rahma@company.com",
+        phone: "+62 813-4567-8901",
+        joinDate: "10 Juli 2019",
+        status: "Aktif"
+      },
+      {
+        id: 3,
+        name: "Fahri Nanda",
+        position: "Teknisi IT",
+        department: "IT",
+        photo: "https://randomuser.me/api/portraits/men/45.jpg",
+        email: "fahri.nanda@company.com",
+        phone: "+62 814-5678-9012",
+        joinDate: "22 Januari 2021",
+        status: "Aktif"
+      },
+      {
+        id: 4,
+        name: "Nadia Putri",
+        position: "Sekretaris",
+        department: "Administrasi",
+        photo: "https://randomuser.me/api/portraits/women/19.jpg",
+        email: "nadia.putri@company.com",
+        phone: "+62 815-6789-0123",
+        joinDate: "5 September 2020",
+        status: "Aktif"
+      },
+      {
+        id: 5,
+        name: "Budi Santoso",
+        position: "Manajer Pemasaran",
+        department: "Pemasaran",
+        photo: "https://randomuser.me/api/portraits/men/32.jpg",
+        email: "budi.santoso@company.com",
+        phone: "+62 816-7890-1234",
+        joinDate: "12 April 2018",
+        status: "Aktif"
+      },
+      {
+        id: 6,
+        name: "Sari Indah",
+        position: "Staf Administrasi",
+        department: "Administrasi",
+        photo: "https://randomuser.me/api/portraits/women/42.jpg",
+        email: "sari.indah@company.com",
+        phone: "+62 817-8901-2345",
+        joinDate: "30 November 2021",
+        status: "Aktif"
+      },
+      {
+        id: 7,
+        name: "Ahmad Fauzi",
+        position: "Analis Sistem",
+        department: "IT",
+        photo: "https://randomuser.me/api/portraits/men/67.jpg",
+        email: "ahmad.fauzi@company.com",
+        phone: "+62 818-9012-3456",
+        joinDate: "18 Juni 2019",
+        status: "Aktif"
+      },
+      {
+        id: 8,
+        name: "Dewi Lestari",
+        position: "Akuntan",
+        department: "Keuangan",
+        photo: "https://randomuser.me/api/portraits/women/55.jpg",
+        email: "dewi.lestari@company.com",
+        phone: "+62 819-0123-4567",
+        joinDate: "3 Februari 2020",
+        status: "Cuti"
+      },
+      {
+        id: 9,
+        name: "Hendra Wijaya",
+        position: "Supervisor Produksi",
+        department: "Produksi",
+        photo: "https://randomuser.me/api/portraits/men/76.jpg",
+        email: "hendra.wijaya@company.com",
+        phone: "+62 820-1234-5678",
+        joinDate: "7 Agustus 2019",
+        status: "Aktif"
+      },
+      {
+        id: 10,
+        name: "Maya Sari",
+        position: "Staf Pemasaran",
+        department: "Pemasaran",
+        photo: "https://randomuser.me/api/portraits/women/68.jpg",
+        email: "maya.sari@company.com",
+        phone: "+62 821-2345-6789",
+        joinDate: "14 Oktober 2021",
+        status: "Aktif"
+      }
+    ];
+
+    // Elemen DOM
+    const employeeTableBody = document.getElementById('employeeTableBody');
+    const searchInput = document.getElementById('searchInput');
+    const departmentFilter = document.getElementById('departmentFilter');
+    const statusFilter = document.getElementById('statusFilter');
+    const resetFilters = document.getElementById('resetFilters');
+    const employeeModal = document.getElementById('employeeModal');
+    const closeModal = document.getElementById('closeModal');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const addEmployeeBtn = document.getElementById('addEmployeeBtn');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('.section');
+
+    // Variabel state
+    let currentPage = 1;
+    const employeesPerPage = 8;
+    let filteredEmployees = [...employees];
+
+    // Inisialisasi Charts
+    function initializeCharts() {
+      // Department Distribution Chart
+      const departmentCtx = document.getElementById('departmentChart').getContext('2d');
+      new Chart(departmentCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Keuangan', 'SDM', 'IT', 'Administrasi', 'Pemasaran', 'Produksi'],
+          datasets: [{
+            data: [18, 12, 24, 16, 22, 50],
+            backgroundColor: [
+              '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ef4444', '#06b6d4'
+            ]
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom'
+            }
+          }
+        }
+      });
+
+      // Status Chart
+      const statusCtx = document.getElementById('statusChart').getContext('2d');
+      new Chart(statusCtx, {
+        type: 'bar',
+        data: {
+          labels: ['Aktif', 'Cuti', 'Resign'],
+          datasets: [{
+            label: 'Jumlah Karyawan',
+            data: [135, 5, 2],
+            backgroundColor: ['#10b981', '#f59e0b', '#ef4444']
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+
+      // Demographic Chart
+      const demographicCtx = document.getElementById('demographicChart').getContext('2d');
+      new Chart(demographicCtx, {
+        type: 'pie',
+        data: {
+          labels: ['18-25', '26-35', '36-45', '46-55', '56+'],
+          datasets: [{
+            data: [15, 45, 55, 20, 7],
+            backgroundColor: [
+              '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ef4444'
+            ]
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom'
+            }
+          }
+        }
+      });
+
+      // Turnover Chart
+      const turnoverCtx = document.getElementById('turnoverChart').getContext('2d');
+      new Chart(turnoverCtx, {
+        type: 'line',
+        data: {
+          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
+          datasets: [{
+            label: 'Masuk',
+            data: [5, 8, 6, 9, 4, 7, 10, 6, 8, 5, 3],
+            borderColor: '#10b981',
+            tension: 0.1
+          }, {
+            label: 'Keluar',
+            data: [2, 3, 1, 4, 2, 3, 2, 1, 3, 2, 1],
+            borderColor: '#ef4444',
+            tension: 0.1
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false
+        }
+      });
+    }
+
+    // Fungsi untuk merender daftar karyawan di tabel
+    function renderEmployeeTable() {
+      employeeTableBody.innerHTML = '';
+      
+      // Hitung indeks untuk pagination
+      const startIndex = (currentPage - 1) * employeesPerPage;
+      const endIndex = startIndex + employeesPerPage;
+      const employeesToShow = filteredEmployees.slice(startIndex, endIndex);
+      
+      if (employeesToShow.length === 0) {
+        employeeTableBody.innerHTML = `
+          <tr>
+            <td colspan="6" class="py-8 text-center text-gray-500">
+              <i class="fas fa-search text-4xl text-gray-400 mb-4"></i>
+              <p>Tidak ada karyawan yang sesuai dengan kriteria pencarian</p>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+      
+      employeesToShow.forEach(employee => {
+        const statusClass = employee.status === 'Aktif' ? 'bg-green-100 text-green-800' : 
+                           employee.status === 'Cuti' ? 'bg-yellow-100 text-yellow-800' : 
+                           'bg-red-100 text-red-800';
+        
+        const row = document.createElement('tr');
+        row.className = 'border-b hover:bg-gray-50';
+        row.innerHTML = `
+          <td class="py-4 px-6">
+            <div class="flex items-center">
+              <img src="${employee.photo}" alt="Foto ${employee.name}" class="w-10 h-10 rounded-full mr-3">
+              <div>
+                <div class="font-medium">${employee.name}</div>
+                <div class="text-sm text-gray-500">${employee.email}</div>
+              </div>
+            </div>
+          </td>
+          <td class="py-4 px-6">${employee.position}</td>
+          <td class="py-4 px-6">${employee.department}</td>
+          <td class="py-4 px-6">${employee.joinDate}</td>
+          <td class="py-4 px-6"><span class="${statusClass} px-2 py-1 rounded-full text-xs">${employee.status}</span></td>
+          <td class="py-4 px-6">
+            <div class="flex space-x-2">
+              <button class="text-primary hover:text-secondary view-details" data-id="${employee.id}">
+                <i class="fas fa-eye"></i>
+              </button>
+              <button class="text-accent hover:text-yellow-600 edit-employee" data-id="${employee.id}">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button class="text-danger hover:text-red-700 delete-employee" data-id="${employee.id}">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </td>
+        `;
+        employeeTableBody.appendChild(row);
+      });
+      
+      // Update pagination info
+      document.getElementById('showingStart').textContent = startIndex + 1;
+      document.getElementById('showingEnd').textContent = Math.min(startIndex + employeesPerPage, filteredEmployees.length);
+      document.getElementById('totalEmployees').textContent = filteredEmployees.length;
+      
+      // Render pagination
+      renderPagination();
+      
+      // Tambahkan event listener untuk tombol aksi
+      document.querySelectorAll('.view-details').forEach(button => {
+        button.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const employeeId = parseInt(button.getAttribute('data-id'));
+          showEmployeeDetails(employeeId);
+        });
+      });
+      
+      document.querySelectorAll('.edit-employee').forEach(button => {
+        button.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const employeeId = parseInt(button.getAttribute('data-id'));
+          editEmployee(employeeId);
+        });
+      });
+      
+      document.querySelectorAll('.delete-employee').forEach(button => {
+        button.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const employeeId = parseInt(button.getAttribute('data-id'));
+          deleteEmployee(employeeId);
+        });
+      });
+    }
+
+    // Fungsi untuk merender pagination
+    function renderPagination() {
+      const totalPages = Math.ceil(filteredEmployees.length / employeesPerPage);
+      const paginationContainer = document.getElementById('pagination');
+      paginationContainer.innerHTML = '';
+      
+      if (totalPages <= 1) return;
+      
+      // Tombol sebelumnya
+      if (currentPage > 1) {
+        const prevButton = document.createElement('button');
+        prevButton.className = 'bg-white text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-100 border';
+        prevButton.innerHTML = '<i class="fas fa-chevron-left"></i>';
+        prevButton.addEventListener('click', () => {
+          currentPage--;
+          renderEmployeeTable();
+        });
+        paginationContainer.appendChild(prevButton);
+      }
+      
+      // Tombol halaman
+      const maxVisiblePages = 5;
+      let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+      let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+      
+      if (endPage - startPage + 1 < maxVisiblePages) {
+        startPage = Math.max(1, endPage - maxVisiblePages + 1);
+      }
+      
+      for (let i = startPage; i <= endPage; i++) {
+        const pageButton = document.createElement('button');
+        pageButton.className = `px-4 py-2 rounded-lg border ${i === currentPage ? 'bg-primary text-white' : 'bg-white text-gray-700 hover:bg-gray-100'}`;
+        pageButton.textContent = i;
+        pageButton.addEventListener('click', () => {
+          currentPage = i;
+          renderEmployeeTable();
+        });
+        paginationContainer.appendChild(pageButton);
+      }
+      
+      // Tombol berikutnya
+      if (currentPage < totalPages) {
+        const nextButton = document.createElement('button');
+        nextButton.className = 'bg-white text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-100 border';
+        nextButton.innerHTML = '<i class="fas fa-chevron-right"></i>';
+        nextButton.addEventListener('click', () => {
+          currentPage++;
+          renderEmployeeTable();
+        });
+        paginationContainer.appendChild(nextButton);
+      }
+    }
+
+    // Fungsi untuk menampilkan detail karyawan
+    function showEmployeeDetails(employeeId) {
+      const employee = employees.find(emp => emp.id === employeeId);
+      if (!employee) return;
+      
+      document.getElementById('modalName').textContent = employee.name;
+      document.getElementById('modalPhoto').src = employee.photo;
+      document.getElementById('modalPosition').textContent = employee.position;
+      document.getElementById('modalDepartment').textContent = employee.department;
+      document.getElementById('modalEmail').textContent = employee.email;
+      document.getElementById('modalPhone').textContent = employee.phone;
+      document.getElementById('modalJoinDate').textContent = employee.joinDate;
+      
+      const statusElement = document.getElementById('modalStatus');
+      statusElement.textContent = employee.status;
+      statusElement.className = `px-3 py-1 rounded-full text-sm font-semibold ${
+        employee.status === 'Aktif' ? 'bg-green-100 text-green-800' : 
+        employee.status === 'Cuti' ? 'bg-yellow-100 text-yellow-800' : 
+        'bg-red-100 text-red-800'
+      }`;
+      
+      employeeModal.classList.remove('hidden');
+    }
+
+    // Fungsi untuk mengedit karyawan
+    function editEmployee(employeeId) {
+      alert(`Fungsi edit untuk karyawan ID: ${employeeId} akan diimplementasikan`);
+      // Di sini bisa ditambahkan modal form untuk mengedit data karyawan
+    }
+
+    // Fungsi untuk menghapus karyawan
+    function deleteEmployee(employeeId) {
+      if (confirm('Apakah Anda yakin ingin menghapus karyawan ini?')) {
+        alert(`Karyawan dengan ID: ${employeeId} akan dihapus`);
+        // Di sini bisa ditambahkan logika untuk menghapus data dari array employees
+      }
+    }
+
+    // Fungsi untuk memfilter karyawan
+    function filterEmployees() {
+      const searchTerm = searchInput.value.toLowerCase();
+      const department = departmentFilter.value;
+      const status = statusFilter.value;
+      
+      filteredEmployees = employees.filter(employee => {
+        const matchesSearch = employee.name.toLowerCase().includes(searchTerm) || 
+                             employee.position.toLowerCase().includes(searchTerm) ||
+                             employee.email.toLowerCase().includes(searchTerm);
+        const matchesDepartment = department === 'all' || employee.department === department;
+        const matchesStatus = status === 'all' || employee.status === status;
+        
+        return matchesSearch && matchesDepartment && matchesStatus;
+      });
+      
+      currentPage = 1;
+      renderEmployeeTable();
+    }
+
+    // Fungsi untuk navigasi antar section
+    function navigateToSection(sectionId) {
+      // Sembunyikan semua section
+      sections.forEach(section => {
+        section.classList.add('hidden');
+        section.classList.remove('active');
+      });
+      
+      // Tampilkan section yang dipilih
+      const targetSection = document.getElementById(sectionId);
+      if (targetSection) {
+        targetSection.classList.remove('hidden');
+        targetSection.classList.add('active');
+      }
+      
+      // Update status aktif pada nav link
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('data-section') === sectionId) {
+          link.classList.add('active');
+        }
+      });
+      
+      // Tutup mobile menu jika terbuka
+      mobileMenu.classList.add('hidden');
+    }
+
+    // Generate calendar
+    function generateCalendar() {
+      const calendarDays = document.getElementById('calendarDays');
+      calendarDays.innerHTML = '';
+      
+      // Contoh sederhana untuk November 2023
+      const daysInMonth = 30;
+      const firstDay = 3; // 1 November adalah Rabu (index 3)
+      
+      // Tambahkan hari kosong untuk minggu pertama
+      for (let i = 0; i < firstDay; i++) {
+        const emptyDay = document.createElement('div');
+        emptyDay.className = 'py-2';
+        calendarDays.appendChild(emptyDay);
+      }
+      
+      // Tambahkan hari dalam bulan
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dayElement = document.createElement('div');
+        dayElement.className = 'py-2 border rounded-lg';
+        
+        // Contoh status kehadiran acak
+        const status = Math.random() > 0.2 ? 'hadir' : (Math.random() > 0.5 ? 'izin' : 'sakit');
+        let statusColor = 'bg-gray-100';
+        
+        if (status === 'hadir') statusColor = 'bg-green-100';
+        else if (status === 'izin') statusColor = 'bg-yellow-100';
+        else if (status === 'sakit') statusColor = 'bg-red-100';
+        
+        dayElement.innerHTML = `
+          <div class="text-center">${day}</div>
+          <div class="h-1 w-4/5 mx-auto mt-1 rounded-full ${statusColor}"></div>
+        `;
+        
+        calendarDays.appendChild(dayElement);
+      }
+    }
+
+    // Event Listeners
+    searchInput.addEventListener('input', filterEmployees);
+    departmentFilter.addEventListener('change', filterEmployees);
+    statusFilter.addEventListener('change', filterEmployees);
+    
+    resetFilters.addEventListener('click', () => {
+      searchInput.value = '';
+      departmentFilter.value = 'all';
+      statusFilter.value = 'all';
+      filterEmployees();
+    });
+    
+    closeModal.addEventListener('click', () => {
+      employeeModal.classList.add('hidden');
+    });
+    
+    document.querySelectorAll('.close-modal-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        employeeModal.classList.add('hidden');
+      });
+    });
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    
+    addEmployeeBtn.addEventListener('click', () => {
+      alert('Fungsi tambah karyawan akan diimplementasikan');
+      // Di sini bisa ditambahkan modal form untuk menambah karyawan baru
+    });
+    
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const sectionId = link.getAttribute('data-section');
+        navigateToSection(sectionId);
+      });
+    });
+
+    // Inisialisasi
+    renderEmployeeTable();
+    initializeCharts();
+    generateCalendar();
+    
+    // Tutup modal jika klik di luar modal
+    window.addEventListener('click', (e) => {
+      if (e.target === employeeModal) {
+        employeeModal.classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
